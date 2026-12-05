@@ -2,6 +2,8 @@ import { ArrowIcon, LogoMark, PhoneIcon } from "@/components/site/logo";
 import { PLANS_CTA, TRIAL_CTA } from "@/lib/site";
 import { CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/contact";
 import { LEGAL_LINKS } from "@/lib/legal";
+import { LANDING_LINKS, landingPath } from "@/lib/landing";
+import { asset } from "@/lib/asset";
 
 const ACTION = TRIAL_CTA;
 
@@ -93,6 +95,14 @@ export function SiteFooter({ home = "" }: { home?: string }) {
             <a href={to("chamadas")}>Painel de chamadas</a>
             <a href={to("passos")}>Como funciona</a>
             <a href={to("fluxo")}>Fluxo das chamadas</a>
+          </div>
+          <div className="footer__col">
+            <h3>Clínicas</h3>
+            {LANDING_LINKS.map(link => (
+              <a key={link.id} href={asset(landingPath(link.id))}>
+                {link.label}
+              </a>
+            ))}
           </div>
           <div className="footer__col">
             <h3>Preços</h3>
