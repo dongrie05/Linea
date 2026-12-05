@@ -369,3 +369,7 @@ export const LANDING_LINKS = [
   { id: "porto", label: "Clínicas no Porto" },
   { id: "braga", label: "Clínicas em Braga" },
 ] as const satisfies readonly { id: LandingId; label: string }[];
+
+/** Página da calculadora de chamadas perdidas. */
+export const CALC_PATH = "/clinicas/chamadas-perdidas/";
+export const CALC_LABEL = "Calculadora de chamadas perdidas";

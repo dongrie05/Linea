@@ -2,7 +2,12 @@ import { ArrowIcon, LogoMark, PhoneIcon } from "@/components/site/logo";
 import { PLANS_CTA, TRIAL_CTA } from "@/lib/site";
 import { CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/contact";
 import { LEGAL_LINKS } from "@/lib/legal";
-import { LANDING_LINKS, landingPath } from "@/lib/landing";
+import {
+  CALC_LABEL,
+  CALC_PATH,
+  LANDING_LINKS,
+  landingPath,
+} from "@/lib/landing";
 import { asset } from "@/lib/asset";
 
 const ACTION = TRIAL_CTA;
@@ -103,6 +108,7 @@ export function SiteFooter({ home = "" }: { home?: string }) {
                 {link.label}
               </a>
             ))}
+            <a href={asset(CALC_PATH)}>{CALC_LABEL}</a>
           </div>
           <div className="footer__col">
             <h3>Preços</h3>

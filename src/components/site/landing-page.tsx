@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { ActionBar, SiteFooter, SiteNav } from "@/components/site/chrome";
 import { ArrowIcon, CheckIcon, PhoneIcon } from "@/components/site/logo";
+import { MissedCallsCalculator } from "@/components/site/missed-calls-calculator";
 import { SiteMotion } from "@/components/site/motion";
 import { asset } from "@/lib/asset";
 import {
+  CALC_LABEL,
+  CALC_PATH,
   LANDINGS,
   LANDING_LINKS,
   type Landing,
@@ -164,6 +167,12 @@ export function LandingPage({ id }: { id: LandingId }) {
           </div>
         </section>
 
+        <section className="section landing__section" id="calculadora">
+          <div className="wrap">
+            <MissedCallsCalculator headingId="calc-h" />
+          </div>
+        </section>
+
         <section
           className="section landing__section"
           aria-labelledby="points-h"
@@ -226,6 +235,11 @@ export function LandingPage({ id }: { id: LandingId }) {
                   </a>
                 </li>
               ))}
+              <li>
+                <a className="link" href={asset(CALC_PATH)}>
+                  {CALC_LABEL} <ArrowIcon />
+                </a>
+              </li>
             </ul>
           </div>
         </section>
