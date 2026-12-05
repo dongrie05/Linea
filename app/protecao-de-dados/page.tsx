@@ -107,7 +107,10 @@ export default function ProtecaoDeDadosPage() {
         meses e depois apagados, salvo instrução diferente do cliente. No fim do
         contrato, apagamos ou devolvemos os dados, conforme o cliente escolher.
       </p>
-      <p>[Confirmar: o prazo de 3 meses configurado também na Vapi.]</p>
+      <p>
+        Na Vapi, os dados em bruto de cada chamada são apagados automaticamente
+        no fim do prazo de retenção do plano contratado.
+      </p>
 
       <h2>8. Segurança</h2>
       <p>
