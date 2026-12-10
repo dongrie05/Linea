@@ -706,6 +706,23 @@ p {
   font-size: 13px;
   letter-spacing: 0.06em;
 }
+.marquee__more {
+  margin: 22px auto 0;
+  padding: 0 24px;
+  max-width: 720px;
+  text-align: center;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.marquee__more a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.marquee__more a:hover {
+  color: var(--ink);
+}
 .marquee__track {
   display: flex;
   width: max-content;
@@ -1991,7 +2008,7 @@ html.motion-on .pilot.is-in .pilot__facts div {
   border-top: 1px solid var(--line);
 }
 
-/* Landing pages (especialidades e cidades) */
+/* Landing pages (clínicas e especialidades) */
 .landing {
   padding-top: 140px;
 }

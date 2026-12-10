@@ -24,6 +24,8 @@ import {
   PhoneIcon,
 } from "@/components/site/logo";
 import { SiteMotion } from "@/components/site/motion";
+import { asset } from "@/lib/asset";
+import { CALC_PATH, landingPath } from "@/lib/landing";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONES,
@@ -184,6 +186,17 @@ export function HomePage() {
             ))}
           </div>
           <p className="sr-only">{SECTORS.join(", ")}.</p>
+          <p className="marquee__more">
+            Para clínicas: veja como a Linea atende{" "}
+            <a href={asset(landingPath("clinicas"))}>numa clínica</a>, numa{" "}
+            <a href={asset(landingPath("dentarias"))}>clínica dentária</a> e
+            numa{" "}
+            <a href={asset(landingPath("fisioterapia"))}>
+              clínica de fisioterapia
+            </a>
+            , ou faça a conta na{" "}
+            <a href={asset(CALC_PATH)}>calculadora de chamadas perdidas</a>.
+          </p>
         </section>
 
         <section className="section" id="chamadas" aria-labelledby="chamadas-h">

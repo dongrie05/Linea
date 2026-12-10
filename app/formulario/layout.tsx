@@ -4,9 +4,9 @@ import { siteUrl } from "@/lib/site-url";
 const formularioUrl = `${siteUrl}/formulario/`;
 
 export const metadata: Metadata = {
-  title: "Pedir Atendedor de Chamadas IA | Contacto Linea Portugal",
+  title: { absolute: "Pedir o Atendedor de Chamadas com IA | Linea" },
   description:
-    "Peça o atendedor de chamadas com IA da Linea. Automatize reservas e marcações por telefone. Configuração rápida. Portugal.",
+    "Peça o período experimental do atendedor de chamadas com IA da Linea. Atende no número que a empresa já usa, em português de Portugal.",
   keywords: [
     "atendedor de chamadas",
     "atendedor de chamadas IA",

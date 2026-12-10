@@ -1,10 +1,12 @@
 /**
- * Páginas de entrada para pesquisas no Google: por especialidade e por cidade.
+ * Páginas de entrada para pesquisas no Google: clínicas e especialidades.
+ * As páginas por cidade foram retiradas: repetiam o mesmo texto com outro nome
+ * de cidade, que o Google trata como páginas de passagem e não indexa.
  * O texto só descreve o que a Linea já faz no site principal. Sem clientes,
  * números nem testemunhos inventados, e sem preços (ficam em /#precos).
  */
 
-export type LandingKind = "hub" | "specialty" | "city";
+export type LandingKind = "hub" | "specialty";
 
 export type Landing = {
   slug: string;
@@ -16,8 +18,6 @@ export type Landing = {
   metaDescription: string;
   h1: string;
   lead: string;
-  /** Cidade, para o schema areaServed. */
-  city?: string;
   callsTitle: string;
   /** Pedido de quem liga e o que a Linea faz com ele. */
   calls: readonly (readonly [string, string])[];
@@ -45,21 +45,6 @@ const NO_CLINICAL: readonly [string, string] = [
   "A Linea dá conselhos clínicos?",
   "Não. Marca, responde a perguntas práticas e deixa recados. Uma decisão clínica fica sempre com a equipa.",
 ];
-
-function cityFaq(city: string): readonly (readonly [string, string])[] {
-  return [
-    [
-      `É preciso uma reunião presencial em ${city}?`,
-      "Não. Respondemos por email ao pedido e marcamos uma chamada de demonstração, por isso não precisa de nos receber na clínica.",
-    ],
-    [
-      "Em que língua responde?",
-      "Em português de Portugal, no número da clínica.",
-    ],
-    SAME_NUMBER,
-    AI_NOTICE,
-  ];
-}
 
 export const LANDINGS = {
   clinicas: {
@@ -210,150 +195,11 @@ export const LANDINGS = {
     ],
     faq: [NO_CLINICAL, SAME_NUMBER, AI_NOTICE, HEALTH_DATA],
   },
-
-  lisboa: {
-    slug: "clinicas/lisboa",
-    kind: "city",
-    city: "Lisboa",
-    label: "Lisboa",
-    metaTitle: "Atendedor de Chamadas com IA para Clínicas em Lisboa",
-    metaDescription:
-      "Atendedor de chamadas com IA para clínicas em Lisboa. A Linea atende no número que a clínica já usa, marca consultas e deixa o recado.",
-    h1: "Atendedor de chamadas para clínicas em Lisboa.",
-    lead: "A Linea atende o telefone de clínicas em Lisboa no número que já usam, seja um fixo começado por 21 ou um telemóvel. Marca consultas e deixa à equipa o que precisa de uma pessoa.",
-    callsTitle: "O que a Linea faz numa clínica em Lisboa.",
-    calls: [
-      [
-        "Queria marcar uma consulta.",
-        "Pergunta o nome e o motivo, consulta a agenda e propõe uma vaga.",
-      ],
-      [
-        "Onde ficam e onde posso estacionar?",
-        "Responde com a morada e as indicações que a clínica lhe deu.",
-      ],
-      [
-        "Boa noite, ainda dá para marcar para amanhã?",
-        "Atende de dia e de noite, mesmo com a receção fechada, e marca na agenda.",
-      ],
-      [
-        "Preciso de falar com alguém da clínica.",
-        "Deixa o recado com o nome, o número e o motivo, e envia-o por email.",
-      ],
-    ],
-    pointsTitle: "Feita em Lisboa.",
-    points: [
-      [
-        "Um produto da Dongrie Labs",
-        "A Linea é feita pela Dongrie Labs, em Lisboa.",
-      ],
-      [
-        "Para clínicas de várias especialidades",
-        "Clínicas dentárias, de fisioterapia e policlínicas. A Linea responde com a informação que cada clínica lhe dá.",
-      ],
-      [
-        "O número fixo não muda",
-        "Quem liga para o número de sempre continua a ligar para ele.",
-      ],
-    ],
-    faq: cityFaq("Lisboa"),
-  },
-
-  porto: {
-    slug: "clinicas/porto",
-    kind: "city",
-    city: "Porto",
-    label: "Porto",
-    metaTitle: "Atendedor de Chamadas com IA para Clínicas no Porto",
-    metaDescription:
-      "Atendedor de chamadas com IA para clínicas no Porto. A Linea atende no número da clínica, marca consultas e envia o recado à equipa.",
-    h1: "Atendedor de chamadas para clínicas no Porto.",
-    lead: "A Linea atende o telefone de clínicas no Porto no número que já usam, seja um fixo começado por 22 ou um telemóvel. Marca consultas e envia à equipa o recado do que precisa de uma pessoa.",
-    callsTitle: "O que a Linea faz numa clínica no Porto.",
-    calls: [
-      [
-        "Queria marcar uma consulta para a próxima semana.",
-        "Consulta a agenda e propõe as vagas que há.",
-      ],
-      [
-        "Boa tarde, a esta hora ainda estão abertos?",
-        "Atende à hora de almoço, ao fim do dia e ao fim de semana, e responde com os horários da clínica.",
-      ],
-      ["Que especialidades têm?", "Responde com o que a clínica lhe indicou."],
-      [
-        "Queria deixar um recado para o meu médico.",
-        "Regista o recado e envia-o por email à equipa.",
-      ],
-    ],
-    pointsTitle: "Como começar a partir do Porto.",
-    points: [
-      [
-        "Sem deslocações",
-        "O pedido é feito pelo formulário e a demonstração é marcada por email, por chamada.",
-      ],
-      [
-        "Período experimental",
-        "Experimente a Linea durante 2 semanas nas chamadas da clínica antes de escolher um plano.",
-      ],
-      [
-        "Para várias especialidades",
-        "Clínicas dentárias, de fisioterapia e policlínicas.",
-      ],
-    ],
-    faq: cityFaq("Porto"),
-  },
-
-  braga: {
-    slug: "clinicas/braga",
-    kind: "city",
-    city: "Braga",
-    label: "Braga",
-    metaTitle: "Atendedor de Chamadas com IA para Clínicas em Braga",
-    metaDescription:
-      "Atendedor de chamadas com IA para clínicas em Braga. A Linea atende no número da clínica, marca consultas e deixa o recado à equipa.",
-    h1: "Atendedor de chamadas para clínicas em Braga.",
-    lead: "A Linea atende o telefone de clínicas em Braga no número que já usam, seja um fixo começado por 253 ou um telemóvel. Marca consultas e deixa à equipa o que precisa de uma pessoa.",
-    callsTitle: "O que a Linea faz numa clínica em Braga.",
-    calls: [
-      [
-        "Queria marcar uma consulta.",
-        "Pergunta o nome e o motivo, consulta a agenda e propõe uma vaga.",
-      ],
-      [
-        "Estão abertos amanhã de manhã?",
-        "Responde com os horários que a clínica lhe deu.",
-      ],
-      [
-        "Tenho de mudar a hora da consulta.",
-        "Regista o pedido e envia o recado à equipa, que trata da agenda.",
-      ],
-      [
-        "Boa noite, queria deixar um recado para a clínica.",
-        "Atende mesmo com a clínica fechada. O recado fica registado e chega à equipa por email.",
-      ],
-    ],
-    pointsTitle: "Uma clínica pequena também perde chamadas.",
-    points: [
-      [
-        "Uma pessoa na receção",
-        "Quando a mesma pessoa recebe os pacientes e atende o telefone, há chamadas que ficam por atender. A Linea atende essas.",
-      ],
-      [
-        "Sem deslocações",
-        "O pedido é feito pelo formulário e a demonstração é marcada por email, por chamada.",
-      ],
-      [
-        "Cada pedido por escrito",
-        "As marcações e os recados ficam no painel e chegam por email.",
-      ],
-    ],
-    faq: cityFaq("Braga"),
-  },
 } as const satisfies Record<string, Landing>;
 
 export type LandingId = keyof typeof LANDINGS;
 
 export const SPECIALTY_IDS = ["dentarias", "fisioterapia"] as const;
-export const CITY_IDS = ["lisboa", "porto", "braga"] as const;
 
 /** Caminho público, com barra final (o site usa trailingSlash). */
 export function landingPath(id: LandingId): string {
@@ -365,9 +211,6 @@ export const LANDING_LINKS = [
   { id: "clinicas", label: "Clínicas" },
   { id: "dentarias", label: "Clínicas dentárias" },
   { id: "fisioterapia", label: "Fisioterapia" },
-  { id: "lisboa", label: "Clínicas em Lisboa" },
-  { id: "porto", label: "Clínicas no Porto" },
-  { id: "braga", label: "Clínicas em Braga" },
 ] as const satisfies readonly { id: LandingId; label: string }[];
 
 /** Página da calculadora de chamadas perdidas. */
