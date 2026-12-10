@@ -9,9 +9,6 @@
 - Clínicas: https://linea.dongrielabs.com/clinicas/
 - Clínicas dentárias: https://linea.dongrielabs.com/clinicas/dentarias/
 - Fisioterapia: https://linea.dongrielabs.com/clinicas/fisioterapia/
-- Clínicas em Lisboa: https://linea.dongrielabs.com/clinicas/lisboa/
-- Clínicas no Porto: https://linea.dongrielabs.com/clinicas/porto/
-- Clínicas em Braga: https://linea.dongrielabs.com/clinicas/braga/
 - Calculadora de chamadas perdidas: https://linea.dongrielabs.com/clinicas/chamadas-perdidas/
 
 ## O que faz

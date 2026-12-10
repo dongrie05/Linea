@@ -96,15 +96,13 @@ function structuredData(id: LandingId, page: Landing) {
           "@type": "BusinessAudience",
           audienceType: page.kind === "specialty" ? page.label : "Clínicas",
         },
-        areaServed: page.city
-          ? { "@type": "City", name: page.city }
-          : { "@type": "Country", name: "Portugal" },
+        areaServed: { "@type": "Country", name: "Portugal" },
       },
     ],
   };
 }
 
-/** Página de entrada por especialidade ou cidade, com o mesmo cabeçalho e rodapé do site. */
+/** Página de entrada por especialidade, com o mesmo cabeçalho e rodapé do site. */
 export function LandingPage({ id }: { id: LandingId }) {
   const page: Landing = LANDINGS[id];
   const others = LANDING_LINKS.filter(link => link.id !== id);

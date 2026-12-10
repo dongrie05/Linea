@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { FAQ_ITEMS, PILOT, PLANS, formatEuro } from "@/lib/site";
+import { PILOT, PLANS, formatEuro } from "@/lib/site";
 import { siteUrl } from "@/lib/site-url";
 
 const mona = localFont({
@@ -209,18 +209,6 @@ export default function RootLayout({
           highPrice: String(PLANS[PLANS.length - 1].priceEur),
           offerCount: PLANS.length,
         },
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${siteUrl}/#faq`,
-        mainEntity: FAQ_ITEMS.map(([question, answer]) => ({
-          "@type": "Question",
-          name: question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: answer,
-          },
-        })),
       },
     ],
   };

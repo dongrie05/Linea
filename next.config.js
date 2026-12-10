@@ -29,6 +29,14 @@ const nextConfig = {
   },
   assetPrefix: basePath ? `${basePath}/` : "",
   pageExtensions: ["ts", "tsx", "js", "jsx"],
+  // As páginas por cidade foram retiradas; quem lá chegar vai para /clinicas/.
+  async redirects() {
+    return ["lisboa", "porto", "braga"].map(city => ({
+      source: `/clinicas/${city}/`,
+      destination: "/clinicas/",
+      permanent: true,
+    }));
+  },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],
     serverComponentsExternalPackages: ["postgres"],
