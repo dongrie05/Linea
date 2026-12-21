@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   description:
     "O site da Linea não usa cookies nem ferramentas de análise ou publicidade.",
   alternates: { canonical: `${siteUrl}/cookies/` },
+  // Página legal: útil para quem visita, sem valor na pesquisa. Fica fora do
+  // índice para não entrar em "Rastreada, atualmente não indexada".
+  robots: { index: false, follow: true },
 };
 
 export default function CookiesPage() {

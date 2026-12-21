@@ -14,17 +14,9 @@ export const metadata: Metadata = {
     "atendimento telefónico automático",
     "contacto Linea",
   ].join(", "),
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  // O formulário é um passo de conversão, não uma página de pesquisa.
+  // Fica fora do índice e do sitemap; as páginas de clínicas é que ranqueiam.
+  robots: { index: false, follow: true },
   alternates: {
     canonical: formularioUrl,
   },
