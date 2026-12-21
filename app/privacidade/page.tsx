@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   description:
     "Como a Linea trata os dados pessoais de quem visita o site e pede uma demonstração do atendedor de chamadas com IA.",
   alternates: { canonical: `${siteUrl}/privacidade/` },
+  // Página legal: útil para quem visita, sem valor na pesquisa. Fica fora do
+  // índice para não entrar em "Rastreada, atualmente não indexada".
+  robots: { index: false, follow: true },
 };
 
 export default function PrivacidadePage() {

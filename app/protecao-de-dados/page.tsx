@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   description:
     "Como a Linea trata os dados das chamadas que atende por conta de clínicas e outras empresas, ao abrigo do RGPD.",
   alternates: { canonical: `${siteUrl}/protecao-de-dados/` },
+  // Página legal: útil para quem visita, sem valor na pesquisa. Fica fora do
+  // índice para não entrar em "Rastreada, atualmente não indexada".
+  robots: { index: false, follow: true },
 };
 
 export default function ProtecaoDeDadosPage() {

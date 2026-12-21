@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   description:
     "Termos de utilização do site da Linea e condições gerais do atendedor de chamadas com IA.",
   alternates: { canonical: `${siteUrl}/termos/` },
+  // Página legal: útil para quem visita, sem valor na pesquisa. Fica fora do
+  // índice para não entrar em "Rastreada, atualmente não indexada".
+  robots: { index: false, follow: true },
 };
 
 export default function TermosPage() {

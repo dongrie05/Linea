@@ -37,6 +37,17 @@ const nextConfig = {
       permanent: true,
     }));
   },
+  // Pedidos internos do Next (prefetch com ?_rsc=) não são páginas.
+  // Sem isto a Google rastreia-os e lista-os como "Rastreada, atualmente não indexada".
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "query", key: "_rsc" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
   experimental: {
     optimizePackageImports: ["lucide-react", "framer-motion"],
     serverComponentsExternalPackages: ["postgres"],
