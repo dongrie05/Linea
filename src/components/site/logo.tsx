@@ -1,6 +1,13 @@
 import { asset } from "@/lib/asset";
 
-export function LogoMark({ size = 28 }: { size?: number }) {
+export function LogoMark({
+  size = 28,
+  alt = "",
+}: {
+  size?: number;
+  alt?: string;
+}) {
+  const decorative = alt === "";
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -8,8 +15,8 @@ export function LogoMark({ size = 28 }: { size?: number }) {
       src={asset("/brand/logo.png")}
       width={size}
       height={size}
-      alt=""
-      aria-hidden="true"
+      alt={alt}
+      aria-hidden={decorative ? true : undefined}
     />
   );
 }

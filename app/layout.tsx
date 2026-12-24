@@ -12,9 +12,9 @@ const mona = localFont({
 });
 
 const titleDefault =
-  "Atendedor de Chamadas IA | Atendimento Telefónico Automático Portugal - Linea";
+  "Atendedor de Chamadas com IA para Clínicas em Portugal | Linea";
 const description =
-  "Atendedor de chamadas com IA em Portugal. A Linea atende o telefone, marca consultas e reservas, e envia a confirmação por SMS. Planos desde 99€ por mês.";
+  "Linea, atendedor de chamadas com IA para clínicas em Portugal. Atende o telefone, marca consultas e reservas, e envia a confirmação por SMS. Planos desde 99€ por mês.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -25,7 +25,9 @@ export const metadata: Metadata = {
   description,
   keywords: [
     "atendedor de chamadas",
+    "atendedores de chamadas",
     "atendedor de chamadas IA",
+    "atendedor de chamadas para clínicas",
     "atendedor de chamadas com AI",
     "atendedor de chamadas automático",
     "atendimento telefónico IA",
@@ -51,8 +53,7 @@ export const metadata: Metadata = {
     canonical: `${siteUrl}/`,
   },
   openGraph: {
-    title:
-      "Linea - Atendedor de Chamadas com IA | Atendimento Telefónico Automático",
+    title: "Linea: atendedor de chamadas com IA para clínicas em Portugal",
     description,
     url: siteUrl,
     siteName: "Linea",
@@ -63,15 +64,15 @@ export const metadata: Metadata = {
         url: `${siteUrl}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "Linea - Atendedor de chamadas com IA em Portugal",
+        alt: "Linea, atendedor de chamadas com IA para clínicas em Portugal",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Linea - Atendedor de Chamadas com IA Portugal",
+    title: "Linea: atendedor de chamadas com IA para clínicas em Portugal",
     description:
-      "Atendedor de chamadas para empresas em Portugal. Atende, marca e confirma por SMS.",
+      "Atendedor de chamadas com IA para clínicas em Portugal. Atende, marca e confirma por SMS.",
     images: [`${siteUrl}/og-image.jpg`],
   },
   robots: {
@@ -115,7 +116,7 @@ export default function RootLayout({
           url: `${siteUrl}/logo.png`,
         },
         description:
-          "Atendedor de chamadas com IA para empresas em Portugal. Atende, marca consultas e reservas, confirma por SMS.",
+          "Linea, atendedor de chamadas com IA para clínicas em Portugal, produto da Dongrie Labs. Atende, marca consultas e reservas, confirma por SMS.",
         parentOrganization: {
           "@type": "Organization",
           "@id": "https://dongrielabs.com/#org",
@@ -160,7 +161,7 @@ export default function RootLayout({
       {
         "@type": "SoftwareApplication",
         "@id": appId,
-        name: "Linea - Atendedor de Chamadas com IA",
+        name: "Linea, atendedor de chamadas com IA",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Web",
         url: siteUrl,
@@ -174,7 +175,7 @@ export default function RootLayout({
         provider: { "@id": orgId },
         offers: PLANS.map(plan => ({
           "@type": "Offer",
-          name: `${plan.name} - Atendedor de chamadas`,
+          name: `${plan.name}: atendedor de chamadas`,
           price: String(plan.priceEur),
           priceCurrency: "EUR",
           description: `${plan.minutesPerMonth} minutos por mês. ${plan.messagesPerMonth > 0 ? `${plan.messagesPerMonth} mensagens por WhatsApp ou SMS por mês.` : "Sem mensagens incluídas."} Minuto extra a ${formatEuro(plan.extraMinuteEur)} €. Preço especial de ${plan.founderPriceEur} € por mês nos primeiros ${PILOT.specialMonths} meses. Período experimental de ${PILOT.trialWeeks} semanas.`,

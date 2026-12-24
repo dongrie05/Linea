@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import {
   FAQ_ITEMS,
   PLANS_PRICES_CTA,
@@ -85,6 +85,8 @@ const DESTINATIONS = [
   ["Email", "O recado chega à equipa"],
 ] as const;
 
+const HERO_TITLE = "Atendedor de chamadas com IA para clínicas.";
+
 const STATEMENT =
   "Enquanto atende um cliente, a Linea atende o próximo. Percebe o que a pessoa precisa, marca e deixa tudo registado.";
 
@@ -115,19 +117,22 @@ export function HomePage() {
           <div className="wrap hero__inner" id="conteudo">
             <div className="hero__text">
               <h1 id="hero-h" className="hero__title">
-                {"Atendemos sempre.".split(" ").map((w, i) => (
-                  <span className="word" key={w}>
-                    <span style={d(i)}>{w}</span>
-                  </span>
+                {HERO_TITLE.split(" ").map((w, i, words) => (
+                  <Fragment key={`${w}-${i}`}>
+                    <span className="word">
+                      <span style={d(i)}>{w}</span>
+                    </span>
+                    {i < words.length - 1 ? " " : null}
+                  </Fragment>
                 ))}
               </h1>
               <p className="hero__promise">
-                Atendedor de chamadas com IA. A sua clínica nunca perde uma
-                chamada.
+                Atendemos sempre. A sua clínica nunca perde uma chamada.
               </p>
               <p className="hero__lead">
-                A Linea atende o telefone e marca consultas e reservas, de dia e
-                de noite. {CONFIRM_NOTE}
+                A Linea é o atendedor de chamadas com IA para clínicas em
+                Portugal. Atende o telefone e marca consultas e reservas, de dia
+                e de noite. {CONFIRM_NOTE}
               </p>
               <div className="hero__actions">
                 <a className="btn btn--primary btn--lg" href="#precos">
@@ -187,7 +192,7 @@ export function HomePage() {
           </div>
           <p className="sr-only">{SECTORS.join(", ")}.</p>
           <p className="marquee__more">
-            Para clínicas: veja como a Linea atende{" "}
+            Para clínicas: veja como este atendedor de chamadas atende{" "}
             <a href={asset(landingPath("clinicas"))}>numa clínica</a>, numa{" "}
             <a href={asset(landingPath("dentarias"))}>clínica dentária</a> e
             numa{" "}
@@ -203,7 +208,7 @@ export function HomePage() {
           <div className="wrap">
             <SectionHead
               id="chamadas-h"
-              title="Cada chamada fica registada."
+              title="Cada chamada do atendedor fica registada."
               text="A lista mostra quem ligou e porquê. A chamada aberta mostra o que foi dito e o que ficou marcado."
             />
             <div
@@ -288,7 +293,7 @@ export function HomePage() {
           <div className="wrap">
             <SectionHead
               id="passos-h"
-              title="O número não muda. Muda quem atende."
+              title="Como funciona o atendedor de chamadas com IA."
             />
             <ol className="steps">
               <span className="steps__line" aria-hidden="true">
@@ -309,7 +314,7 @@ export function HomePage() {
           <div className="wrap">
             <SectionHead
               id="fluxo-h"
-              title="Cada chamada chega ao sítio certo."
+              title="O atendedor de chamadas encaminha cada pedido."
               text={`A chamada entra no número da empresa. A Linea marca na agenda e envia o recado por email a quem está de serviço. ${CONFIRM_NOTE}`}
             />
             <div
@@ -386,7 +391,7 @@ export function HomePage() {
             <div className="pilot spot" data-reveal>
               <span className="pilot__glow" aria-hidden="true" />
               <div className="pilot__text">
-                <h2 id="demo-h">Experimente a Linea.</h2>
+                <h2 id="demo-h">Experimente o atendedor de chamadas com IA.</h2>
                 <p>
                   Fale com a receção de uma clínica dentária fictícia. Pergunte
                   pelos horários ou simule uma marcação no navegador.
@@ -419,12 +424,12 @@ export function HomePage() {
               id="precos-h"
               title={
                 <>
-                  Três planos.
+                  Preços do atendedor
                   <br />
-                  Sem taxa de setup.
+                  de chamadas com IA.
                 </>
               }
-              text={`O minuto extra custa ${extraMinutePrices()}. ${MESSAGES_NOTE}`}
+              text={`Três planos, sem taxa de setup. O minuto extra custa ${extraMinutePrices()}. ${MESSAGES_NOTE}`}
             />
             <div className="plans">
               {PLANS.map((plan, i) => {
@@ -490,7 +495,9 @@ export function HomePage() {
             <div className="pilot spot" data-reveal>
               <span className="pilot__glow" aria-hidden="true" />
               <div className="pilot__text">
-                <h2 id="piloto-h">Período experimental de 2 semanas.</h2>
+                <h2 id="piloto-h">
+                  Período experimental do atendedor de chamadas.
+                </h2>
                 <p>
                   Experimente a LINEA durante {PILOT.trialWeeks} semanas nas
                   suas chamadas. Depois, paga o preço especial do plano nos
@@ -549,7 +556,7 @@ export function HomePage() {
         >
           <div className="wrap faq-wrap">
             <div className="faq-side" data-reveal>
-              <h2 id="perguntas-h">Antes de experimentar.</h2>
+              <h2 id="perguntas-h">Perguntas sobre atendedores de chamadas.</h2>
               <p className="head__text">
                 Sobre minutos, cancelamento e o que a Linea não faz.
               </p>
@@ -582,7 +589,7 @@ export function HomePage() {
         <section className="section" id="pedido" aria-labelledby="pedido-h">
           <div className="wrap request">
             <div className="request__side" data-reveal>
-              <h2 id="pedido-h">Peça para experimentar a LINEA</h2>
+              <h2 id="pedido-h">Peça o atendedor de chamadas com IA</h2>
               <p className="head__text">{FORM_NOTE}</p>
               <ul className="contacts">
                 {CONTACT_PHONES.map(phone => (

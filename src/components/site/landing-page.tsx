@@ -39,7 +39,7 @@ export function landingMetadata(id: LandingId): Metadata {
           url: `${siteUrl}/og-image.jpg`,
           width: 1200,
           height: 630,
-          alt: "Linea - Atendedor de chamadas com IA para clínicas",
+          alt: "Linea, atendedor de chamadas com IA para clínicas",
         },
       ],
     },
@@ -97,6 +97,21 @@ function structuredData(id: LandingId, page: Landing) {
           audienceType: page.kind === "specialty" ? page.label : "Clínicas",
         },
         areaServed: { "@type": "Country", name: "Portugal" },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        url,
+        inLanguage: "pt-PT",
+        isPartOf: { "@id": `${url}#webpage` },
+        mainEntity: page.faq.map(([question, answer]) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: answer,
+          },
+        })),
       },
     ],
   };
