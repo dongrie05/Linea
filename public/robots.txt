@@ -14,39 +14,59 @@ Sitemap: https://linea.dongrielabs.com/sitemap.xml
 User-agent: Googlebot
 Allow: /
 Disallow: /api/
+Disallow: /admin/
+Disallow: /out/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /api/
+Disallow: /admin/
+Disallow: /out/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /api/
+Disallow: /admin/
+Disallow: /out/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/
+Disallow: /admin/
+Disallow: /out/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /api/
+Disallow: /admin/
+Disallow: /out/
 
 User-agent: anthropic-ai
 Allow: /
 Disallow: /api/
+Disallow: /admin/
+Disallow: /out/
 
 User-agent: Claude-Web
 Allow: /
 Disallow: /api/
+Disallow: /admin/
+Disallow: /out/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /api/
+Disallow: /admin/
+Disallow: /out/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
+Disallow: /admin/
+Disallow: /out/
 
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/
+Disallow: /admin/
+Disallow: /out/

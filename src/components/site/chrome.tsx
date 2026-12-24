@@ -71,9 +71,9 @@ export function SiteFooter({ home = "" }: { home?: string }) {
         <div className="closing" data-reveal>
           <span className="closing__glow" aria-hidden="true" />
           <h2 id="close-h">
-            Experimente o atendedor
+            Experimente a Linea
             <br />
-            de chamadas na sua clínica.
+            nas suas chamadas.
           </h2>
           <p>Respondemos por email para marcar a chamada de demonstração.</p>
           <a className="btn btn--primary btn--lg" href={to("pedido")}>
@@ -93,10 +93,7 @@ export function SiteFooter({ home = "" }: { home?: string }) {
               <LogoMark alt="Logótipo da Linea, atendedor de chamadas com IA" />
               <span aria-hidden="true">Linea</span>
             </a>
-            <p>
-              Atendedor de chamadas com IA para clínicas em Portugal. De dia e
-              de noite.
-            </p>
+            <p>Atendedor de chamadas com IA em Portugal. De dia e de noite.</p>
           </div>
           <div className="footer__col">
             <h3>Produto</h3>

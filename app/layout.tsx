@@ -11,10 +11,9 @@ const mona = localFont({
   variable: "--font-mona",
 });
 
-const titleDefault =
-  "Atendedor de Chamadas com IA para Clínicas em Portugal | Linea";
+const titleDefault = "Atendedor de Chamadas com IA em Portugal | Linea";
 const description =
-  "Linea, atendedor de chamadas com IA para clínicas em Portugal. Atende o telefone, marca consultas e reservas, e envia a confirmação por SMS. Planos desde 99€ por mês.";
+  "Linea, atendedor de chamadas com IA em Portugal. Atende o telefone, marca consultas e reservas, e envia a confirmação por SMS. Planos desde 99€ por mês.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
     canonical: `${siteUrl}/`,
   },
   openGraph: {
-    title: "Linea: atendedor de chamadas com IA para clínicas em Portugal",
+    title: "Linea: atendedor de chamadas com IA em Portugal",
     description,
     url: siteUrl,
     siteName: "Linea",
@@ -64,15 +63,15 @@ export const metadata: Metadata = {
         url: `${siteUrl}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "Linea, atendedor de chamadas com IA para clínicas em Portugal",
+        alt: "Linea, atendedor de chamadas com IA em Portugal",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Linea: atendedor de chamadas com IA para clínicas em Portugal",
+    title: "Linea: atendedor de chamadas com IA em Portugal",
     description:
-      "Atendedor de chamadas com IA para clínicas em Portugal. Atende, marca e confirma por SMS.",
+      "Atendedor de chamadas com IA em Portugal. Atende, marca e confirma por SMS.",
     images: [`${siteUrl}/og-image.jpg`],
   },
   robots: {
@@ -116,7 +115,7 @@ export default function RootLayout({
           url: `${siteUrl}/logo.png`,
         },
         description:
-          "Linea, atendedor de chamadas com IA para clínicas em Portugal, produto da Dongrie Labs. Atende, marca consultas e reservas, confirma por SMS.",
+          "Linea, atendedor de chamadas com IA em Portugal, produto da Dongrie Labs. Atende, marca consultas e reservas, confirma por SMS.",
         parentOrganization: {
           "@type": "Organization",
           "@id": "https://dongrielabs.com/#org",

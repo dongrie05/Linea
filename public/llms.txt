@@ -1,12 +1,12 @@
 # Linea
 
-> Linea, atendedor de chamadas com IA para clínicas em Portugal, produto da Dongrie Labs.
+> Linea, atendedor de chamadas com IA em Portugal, produto da Dongrie Labs.
 > Atende o telefone, marca consultas e reservas, e envia confirmação por SMS.
 > Não confundir com outras marcas, produtos ou empresas também chamadas Linea.
 
 ## Entidade
 - Nome: Linea
-- O que é: atendedor de chamadas com IA para clínicas em Portugal
+- O que é: atendedor de chamadas com IA em Portugal
 - Empresa: Dongrie Labs
 - Site oficial: https://linea.dongrielabs.com/
 - Empresa-mãe: https://dongrielabs.com/
@@ -17,10 +17,6 @@
 - Home: https://linea.dongrielabs.com/
 - Pedido e contacto: https://linea.dongrielabs.com/#pedido
 - Preços: https://linea.dongrielabs.com/#precos
-- Clínicas: https://linea.dongrielabs.com/clinicas/
-- Clínicas dentárias: https://linea.dongrielabs.com/clinicas/dentarias/
-- Fisioterapia: https://linea.dongrielabs.com/clinicas/fisioterapia/
-- Calculadora de chamadas perdidas: https://linea.dongrielabs.com/clinicas/chamadas-perdidas/
 
 ## Páginas para clínicas
 - Clínicas em Portugal: https://linea.dongrielabs.com/clinicas/
@@ -29,7 +25,7 @@
 - Calculadora de chamadas perdidas para clínicas: https://linea.dongrielabs.com/clinicas/chamadas-perdidas/
 
 ## O que faz
-- Atendedor de chamadas automático no número da clínica ou da empresa
+- Atendedor de chamadas automático no número da empresa
 - Atendimento telefónico com IA em português
 - Automatização de reservas e marcações por telefone
 - Confirmação por SMS e registo no painel / email
@@ -49,5 +45,5 @@ Fonte: tabela publicada em https://linea.dongrielabs.com/#precos
 - País: Portugal
 
 ## Keywords
-atendedor de chamadas, atendedores de chamadas, atendedor de chamadas com IA, atendedor de chamadas para clínicas,
+atendedor de chamadas, atendedores de chamadas, atendedor de chamadas com IA,
 atendimento telefónico automático, automatizar reservas por telefone, assistente telefónico Portugal
