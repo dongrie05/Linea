@@ -31,8 +31,8 @@ export function SiteNav({ home = "" }: { home?: string }) {
           Saltar para o conteúdo
         </a>
         <a className="nav__logo" href={home || "#top"}>
-          <LogoMark />
-          Linea
+          <LogoMark alt="Logótipo da Linea, atendedor de chamadas com IA" />
+          <span aria-hidden="true">Linea</span>
         </a>
         <nav className="nav__links" id="nav-links" aria-label="Secções">
           {LINKS.map(([id, label]) => (
@@ -90,10 +90,10 @@ export function SiteFooter({ home = "" }: { home?: string }) {
         <div className="footer__grid">
           <div className="footer__brand">
             <a className="nav__logo" href={home || "#top"}>
-              <LogoMark />
-              Linea
+              <LogoMark alt="Logótipo da Linea, atendedor de chamadas com IA" />
+              <span aria-hidden="true">Linea</span>
             </a>
-            <p>Atende o telefone. De dia e de noite.</p>
+            <p>Atendedor de chamadas com IA em Portugal. De dia e de noite.</p>
           </div>
           <div className="footer__col">
             <h3>Produto</h3>

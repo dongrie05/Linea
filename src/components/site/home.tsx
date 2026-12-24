@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import {
   FAQ_ITEMS,
   PLANS_PRICES_CTA,
@@ -85,6 +85,8 @@ const DESTINATIONS = [
   ["Email", "O recado chega à equipa"],
 ] as const;
 
+const HERO_TITLE = "Atendedor de chamadas com IA.";
+
 const STATEMENT =
   "Enquanto atende um cliente, a Linea atende o próximo. Percebe o que a pessoa precisa, marca e deixa tudo registado.";
 
@@ -115,19 +117,22 @@ export function HomePage() {
           <div className="wrap hero__inner" id="conteudo">
             <div className="hero__text">
               <h1 id="hero-h" className="hero__title">
-                {"Atendemos sempre.".split(" ").map((w, i) => (
-                  <span className="word" key={w}>
-                    <span style={d(i)}>{w}</span>
-                  </span>
+                {HERO_TITLE.split(" ").map((w, i, words) => (
+                  <Fragment key={`${w}-${i}`}>
+                    <span className="word">
+                      <span style={d(i)}>{w}</span>
+                    </span>
+                    {i < words.length - 1 ? " " : null}
+                  </Fragment>
                 ))}
               </h1>
               <p className="hero__promise">
-                Atendedor de chamadas com IA. A sua clínica nunca perde uma
-                chamada.
+                Atendemos sempre. A sua empresa nunca perde uma chamada.
               </p>
               <p className="hero__lead">
-                A Linea atende o telefone e marca consultas e reservas, de dia e
-                de noite. {CONFIRM_NOTE}
+                A Linea é o atendedor de chamadas com IA em Portugal. Atende o
+                telefone e marca consultas e reservas, de dia e de noite.{" "}
+                {CONFIRM_NOTE}
               </p>
               <div className="hero__actions">
                 <a className="btn btn--primary btn--lg" href="#precos">
@@ -187,7 +192,7 @@ export function HomePage() {
           </div>
           <p className="sr-only">{SECTORS.join(", ")}.</p>
           <p className="marquee__more">
-            Para clínicas: veja como a Linea atende{" "}
+            Para clínicas: veja como este atendedor de chamadas atende{" "}
             <a href={asset(landingPath("clinicas"))}>numa clínica</a>, numa{" "}
             <a href={asset(landingPath("dentarias"))}>clínica dentária</a> e
             numa{" "}
@@ -549,7 +554,7 @@ export function HomePage() {
         >
           <div className="wrap faq-wrap">
             <div className="faq-side" data-reveal>
-              <h2 id="perguntas-h">Antes de experimentar.</h2>
+              <h2 id="perguntas-h">Perguntas sobre atendedores de chamadas.</h2>
               <p className="head__text">
                 Sobre minutos, cancelamento e o que a Linea não faz.
               </p>

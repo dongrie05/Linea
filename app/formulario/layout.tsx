@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         url: `${siteUrl}/og-image.jpg`,
         width: 1200,
         height: 630,
-        alt: "Linea - Atendedor de chamadas com IA",
+        alt: "Linea, atendedor de chamadas com IA",
       },
     ],
   },

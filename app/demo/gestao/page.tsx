@@ -13,7 +13,8 @@ export default function ManageDemoPage() {
   return (
     <main className="demo-page wrap">
       <Link className="nav__logo" href="/">
-        <LogoMark /> Linea
+        <LogoMark alt="Logótipo da Linea, atendedor de chamadas com IA" />{" "}
+        <span aria-hidden="true">Linea</span>
       </Link>
       <section
         className="demo-session demo-manager"
