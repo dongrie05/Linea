@@ -9,6 +9,14 @@ import {
   landingPath,
 } from "@/lib/landing";
 import { asset } from "@/lib/asset";
+import {
+  COMPARACAO_LABEL,
+  COMPARACAO_PATH,
+  PRECOS_LABEL,
+  PRECOS_PATH,
+  RGPD_LABEL,
+  RGPD_PATH,
+} from "@/lib/seo-pages";
 
 const ACTION = TRIAL_CTA;
 
@@ -112,9 +120,15 @@ export function SiteFooter({ home = "" }: { home?: string }) {
           </div>
           <div className="footer__col">
             <h3>Preços</h3>
-            <a href={to("precos")}>Planos</a>
+            <a href={asset(PRECOS_PATH)}>{PRECOS_LABEL}</a>
+            <a href={asset(COMPARACAO_PATH)}>{COMPARACAO_LABEL}</a>
             <a href={to("piloto")}>Período experimental</a>
             <a href={to("perguntas")}>Perguntas frequentes</a>
+          </div>
+          <div className="footer__col">
+            <h3>Confiança</h3>
+            <a href={asset(RGPD_PATH)}>{RGPD_LABEL} e privacidade</a>
+            <a href={asset("/protecao-de-dados/")}>Proteção de dados</a>
           </div>
           <div className="footer__col">
             <h3>Contacto</h3>

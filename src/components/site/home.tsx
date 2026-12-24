@@ -26,6 +26,7 @@ import {
 import { SiteMotion } from "@/components/site/motion";
 import { asset } from "@/lib/asset";
 import { CALC_PATH, landingPath } from "@/lib/landing";
+import { COMPARACAO_PATH, PRECOS_PATH, RGPD_PATH } from "@/lib/seo-pages";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONES,
@@ -487,6 +488,18 @@ export function HomePage() {
                 );
               })}
             </div>
+            <p className="head__text precos-more">
+              A tabela completa, com o período experimental e as perguntas de
+              faturação, está na{" "}
+              <a className="link" href={asset(PRECOS_PATH)}>
+                página de preços
+              </a>
+              . Para comparar com uma rececionista ou um call center, veja a{" "}
+              <a className="link" href={asset(COMPARACAO_PATH)}>
+                comparação
+              </a>
+              .
+            </p>
           </div>
         </section>
 
@@ -556,7 +569,20 @@ export function HomePage() {
             <div className="faq-side" data-reveal>
               <h2 id="perguntas-h">Perguntas sobre atendedores de chamadas.</h2>
               <p className="head__text">
-                Sobre minutos, cancelamento e o que a Linea não faz.
+                Sobre minutos, cancelamento e o que a Linea não faz. Os preços
+                estão na{" "}
+                <a className="link" href={asset(PRECOS_PATH)}>
+                  página de preços
+                </a>
+                , a comparação com rececionista e call center em{" "}
+                <a className="link" href={asset(COMPARACAO_PATH)}>
+                  comparação
+                </a>{" "}
+                e o tratamento de dados em{" "}
+                <a className="link" href={asset(RGPD_PATH)}>
+                  RGPD
+                </a>
+                .
               </p>
               <a className="link" href="#pedido">
                 Fazer outra pergunta <ArrowIcon />

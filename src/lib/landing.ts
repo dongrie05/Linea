@@ -3,7 +3,7 @@
  * As páginas por cidade foram retiradas: repetiam o mesmo texto com outro nome
  * de cidade, que o Google trata como páginas de passagem e não indexa.
  * O texto só descreve o que a Linea já faz no site principal. Sem clientes,
- * números nem testemunhos inventados, e sem preços (ficam em /#precos).
+ * números nem testemunhos inventados, e sem preços (ficam em /precos/).
  */
 
 export type LandingKind = "hub" | "specialty";
