@@ -154,7 +154,7 @@ export function LandingPage({ id }: { id: LandingId }) {
                 <PhoneIcon />
                 {TRIAL_CTA}
               </a>
-              <a className="btn btn--ghost btn--lg" href={`${home}#precos`}>
+              <a className="btn btn--ghost btn--lg" href={asset("/precos/")}>
                 {PLANS_PRICES_CTA}
               </a>
             </div>
@@ -213,8 +213,20 @@ export function LandingPage({ id }: { id: LandingId }) {
               </h2>
               <p className="head__text">
                 Como a Linea trata os dados das chamadas está em{" "}
+                <a className="link" href={asset("/rgpd/")}>
+                  RGPD
+                </a>{" "}
+                e em{" "}
                 <a className="link" href={asset("/protecao-de-dados/")}>
                   Segurança e Proteção de Dados
+                </a>
+                . Os planos estão em{" "}
+                <a className="link" href={asset("/precos/")}>
+                  preços
+                </a>
+                . A comparação com rececionista e call center está em{" "}
+                <a className="link" href={asset("/comparacao/")}>
+                  comparação
                 </a>
                 .
               </p>
@@ -251,6 +263,21 @@ export function LandingPage({ id }: { id: LandingId }) {
               <li>
                 <a className="link" href={asset(CALC_PATH)}>
                   {CALC_LABEL} <ArrowIcon />
+                </a>
+              </li>
+              <li>
+                <a className="link" href={asset("/precos/")}>
+                  Preços <ArrowIcon />
+                </a>
+              </li>
+              <li>
+                <a className="link" href={asset("/comparacao/")}>
+                  Comparação <ArrowIcon />
+                </a>
+              </li>
+              <li>
+                <a className="link" href={asset("/rgpd/")}>
+                  RGPD <ArrowIcon />
                 </a>
               </li>
             </ul>

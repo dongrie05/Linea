@@ -172,6 +172,21 @@ export default function ChamadasPerdidasPage() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a className="link" href={asset("/precos/")}>
+                  Preços <ArrowIcon />
+                </a>
+              </li>
+              <li>
+                <a className="link" href={asset("/comparacao/")}>
+                  Comparação <ArrowIcon />
+                </a>
+              </li>
+              <li>
+                <a className="link" href={asset("/rgpd/")}>
+                  RGPD <ArrowIcon />
+                </a>
+              </li>
             </ul>
           </div>
         </section>

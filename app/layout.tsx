@@ -179,7 +179,7 @@ export default function RootLayout({
           priceCurrency: "EUR",
           description: `${plan.minutesPerMonth} minutos por mês. ${plan.messagesPerMonth > 0 ? `${plan.messagesPerMonth} mensagens por WhatsApp ou SMS por mês.` : "Sem mensagens incluídas."} Minuto extra a ${formatEuro(plan.extraMinuteEur)} €. Preço especial de ${plan.founderPriceEur} € por mês nos primeiros ${PILOT.specialMonths} meses. Período experimental de ${PILOT.trialWeeks} semanas.`,
           availability: "https://schema.org/InStock",
-          url: `${siteUrl}/#precos`,
+          url: `${siteUrl}/precos/`,
         })),
         featureList: [
           "Atendedor de chamadas no número da empresa",
