@@ -4,6 +4,7 @@ import type { DailyCall } from "@daily-co/daily-js";
 import { useEffect, useRef, useState } from "react";
 import { Orb } from "@/components/site/logo";
 import { asset } from "@/lib/asset";
+import { DEMO_MAX_DURATION_SECONDS } from "@/lib/demo-duration";
 import { CallDuration, type CallTiming } from "./call-duration";
 
 type Status = {
@@ -56,6 +57,8 @@ export function DemoCall() {
   const pending = useRef(false);
   const audio = useRef<HTMLAudioElement>(null);
   const voice = useRef<HTMLDivElement>(null);
+  const capTimer = useRef<number>();
+  const finishRef = useRef<(message: string) => Promise<void>>();
 
   async function refresh(invite: string, signal: AbortSignal) {
     try {
@@ -69,6 +72,10 @@ export function DemoCall() {
   async function disconnect() {
     const session = live.current;
     live.current = undefined;
+    if (capTimer.current !== undefined) {
+      window.clearTimeout(capTimer.current);
+      capTimer.current = undefined;
+    }
     voice.current?.style.removeProperty("--demo-level");
     session?.microphone.getTracks().forEach(track => track.stop());
     if (audio.current) audio.current.srcObject = null;
@@ -120,6 +127,7 @@ export function DemoCall() {
     await refresh(token, signal);
     if (!signal.aborted) setPhase("idle");
   }
+  finishRef.current = finish;
 
   async function playAudio() {
     const session = live.current;
@@ -244,6 +252,11 @@ export function DemoCall() {
         ...(roomToken ? { token: roomToken } : {}),
         subscribeToTracksAutomatically: false,
       });
+      if (live.current?.room === room) {
+        capTimer.current = window.setTimeout(() => {
+          void finishRef.current?.("A chamada terminou.");
+        }, DEMO_MAX_DURATION_SECONDS * 1000);
+      }
       if (!signal.aborted && live.current?.room === room) {
         setPhase(current =>
           current === "connecting" ? "opening-audio" : current

@@ -6,7 +6,13 @@ import {
   timingSafeEqual,
 } from "node:crypto";
 import postgres from "postgres";
-import { DEMO_MAX_DURATION_SECONDS } from "./demo-duration";
+import {
+  DEMO_MAX_DURATION_SECONDS,
+  savedAssistantDurationIsCapped,
+  savedAssistantDurationSeconds,
+  trafficSplitIsSafeForDemoCap,
+} from "./demo-duration";
+import { classifyVapiFailure } from "./demo-vapi";
 import { siteUrl } from "./site-url";
 
 const VAPI_URL = "https://api.vapi.ai";
@@ -196,35 +202,6 @@ function signWebCallToken(
   return `${unsigned}.${signature}`;
 }
 
-function classifyVapiFailure(status: number, message: string) {
-  if (
-    status === 402 ||
-    /insufficient (?:credits|funds|balance)|payment|billing|credit balance/i.test(
-      message
-    )
-  ) {
-    return { status, reason: "billing" };
-  }
-  if (
-    /assistant.{0,60}(?:not found|does not exist|could not be found)|(?:not found|could not find).{0,30}assistant/i.test(
-      message
-    )
-  ) {
-    return { status, reason: "assistant_not_found" };
-  }
-  if (status === 401 || status === 403) {
-    return { status, reason: "authorization" };
-  }
-  if (status === 429) return { status, reason: "rate_limit" };
-  if (/transport|daily/i.test(message)) return { status, reason: "transport" };
-  if (/maxDurationSeconds|assistantOverrides/i.test(message))
-    return { status, reason: "assistant_overrides" };
-  return {
-    status,
-    reason: status < 500 ? "request_rejected" : "provider_error",
-  };
-}
-
 async function vapiDiagnostic(
   response: Response,
   key: string,
@@ -341,10 +318,43 @@ export async function handleDemoRequest(
       ...(await vapiDiagnostic(assistant, key, authorization)),
     };
   }
-  const { orgId } = await assistant.json();
+  const assistantPayload = await assistant.json();
+  const { orgId, maxDurationSeconds } = assistantPayload ?? {};
   if (typeof orgId !== "string" || !UUID_PATTERN.test(orgId)) {
     console.warn("Vapi did not return the Linea assistant organization");
     return { ...status, state: "unavailable" };
+  }
+  if (!savedAssistantDurationIsCapped(maxDurationSeconds)) {
+    console.warn(
+      "Linea demo assistant maxDurationSeconds is not capped at 180 seconds",
+      {
+        maxDurationSeconds:
+          savedAssistantDurationSeconds(maxDurationSeconds) ??
+          maxDurationSeconds,
+        capSeconds: DEMO_MAX_DURATION_SECONDS,
+      }
+    );
+    return { ...status, state: "unavailable" };
+  }
+  const traffic = await vapiRequest(
+    key,
+    `/traffic-allocations/latest?assistantId=${assistantId}`
+  );
+  if (traffic.status !== 403 && traffic.status !== 404) {
+    if (!traffic.ok) {
+      return {
+        ...status,
+        state: "unavailable",
+        ...(await vapiDiagnostic(traffic, key, authorization)),
+      };
+    }
+    const trafficPayload = await traffic.json().catch(() => null);
+    if (!trafficSplitIsSafeForDemoCap(trafficPayload?.allocation)) {
+      console.warn(
+        "Linea demo assistant has an explicit traffic split that can bypass the 180 second cap"
+      );
+      return { ...status, state: "unavailable" };
+    }
   }
   const origin = new URL(siteUrl).origin;
   const webToken = signWebCallToken(key, orgId, assistantId, origin);
@@ -374,7 +384,6 @@ export async function handleDemoRequest(
     headers: { Origin: origin },
     body: JSON.stringify({
       assistantId,
-      assistantOverrides: { maxDurationSeconds: DEMO_MAX_DURATION_SECONDS },
       roomDeleteOnUserLeaveEnabled: true,
     }),
   });
